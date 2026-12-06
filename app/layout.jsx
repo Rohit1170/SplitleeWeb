@@ -29,6 +29,10 @@ export const metadata = {
     description: DESCRIPTION,
     images: [OG_IMAGE.url],
   },
+  // Google Search Console ownership check (needed for Google sign-in branding).
+  verification: {
+    google: 's81R3qgmjPiKYkl-QXBIc9wS2YUZCb_hSX4THzQa_iI',
+  },
 };
 
 export const viewport = { themeColor: '#0b100e' };
