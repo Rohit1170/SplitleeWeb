@@ -8,13 +8,13 @@ export const metadata = {
   alternates: { canonical: '/privacy-policy' },
 };
 
-const EFFECTIVE_DATE = '24-10-2026';
+const EFFECTIVE_DATE = '10-12-2026';
 
 const SECTIONS = [
   ['The short version', [
     'Your financial data stays on your phone, unless you turn on backup to your own Google Drive.',
     'There is no account, no sign-in and no backend server. Splitlee does all of its work on your device.',
-    'Splitlee uses the internet only for map tiles and, if you turn it on, backup to your own Google Drive. Your SMS text is never sent anywhere, and Splitlee has no server of its own.',
+    'Splitlee uses the internet only for map tiles, for a place name when it can’t work one out on your phone (see Smart expense reminder), and, if you turn it on, backup to your own Google Drive. Your SMS text is never sent anywhere, and Splitlee has no server of its own.',
   ]],
   ['SMS access', [
     'Splitlee monitors incoming SMS only to detect bank and UPI transaction messages, identified by their sender ID.',
@@ -25,6 +25,19 @@ const SECTIONS = [
     'Splitlee reads notifications from bank and UPI apps for the same purpose: to detect transactions and create expenses.',
     'Other notifications are ignored, and nothing is stored or transmitted beyond the expense details saved on your device.',
   ]],
+  ['Smart expense reminder (optional)', [
+    'Banks no longer have to send an SMS for UPI payments of ₹500 or less. This feature is off until you turn it on in Settings, so those small payments aren’t missed.',
+    'With usage access, Splitlee notices when a UPI app (like GPay or PhonePe) was open, and then asks you what you paid. It only learns which app was open and when; it can’t see what you did inside that app.',
+    'For each visit it saves the app name, the time and, if you allow location, one fresh location taken when the app was opened. It also remembers the shop or person names you type for “Paid to”, so it can suggest them next time near the same place.',
+    'While it is on, Android shows a small ongoing notification. Checks pause while the screen is off.',
+    'These visits and names stay on your phone and are not part of any backup. Only an amount you confirm becomes an expense.',
+    'To show a place name, Splitlee first uses your own past expenses. Only if that finds nothing and you are online does it ask Android’s Geocoder (a Google service) for the area name, which sends the location to Google under Google’s privacy policy.',
+  ]],
+  ['Bills, receipts and screenshots', [
+    'You can scan a paper bill with the camera, or share or upload a photo, screenshot or PDF of a bill to Splitlee.',
+    'The text is read on your phone (Google ML Kit, built into the app, no internet). Only the details you confirm are saved: the name, amount and time, plus a text copy of the bill’s lines (items, taxes, total) with that expense.',
+    'The photo or PDF itself is not kept or sent anywhere. The text copy of a bill is part of your backup if you turn backup on.',
+  ]],
   ['Contacts', [
     'If you allow it, Splitlee reads your contacts only so you can pick the friends you split with.',
     'The names and numbers you pick are stored on your device (and in your backup, if you turn it on). Your contact list is never uploaded.',
@@ -32,15 +45,15 @@ const SECTIONS = [
   ['Location', [
     'Your location is attached to expenses so they appear on your map.',
     'It is stored only on your device.',
-    'With your permission, location can also be recorded in the background so expenses captured from SMS get a location. You can turn this off in Android settings at any time.',
+    'Splitlee does not use background location. It takes a location while you use the app (for example when you add an expense or scan a bill) and, if the Smart expense reminder is on, one fresh location when a UPI app is opened. You can turn location off in Android settings at any time; everything else still works.',
     "Map tiles are loaded from Google Maps, which receives the map area being viewed under Google's own privacy policy (https://policies.google.com/privacy). Your expenses and their locations are drawn on your phone and are not sent to Google or to us.",
   ]],
   ['Phone', [
     "Splitlee asks for call permission only to dial *99#, the offline UPI service, when you choose 'Pay via *99#'. It doesn't make or read any other calls.",
   ]],
   ['Camera and photos', [
-    'The camera is used only when you scan a UPI QR code with Scan & Pay. You can also pick a QR image from your gallery; it is read only to decode the QR.',
-    'Nothing is recorded or uploaded.',
+    'The camera is used when you scan a UPI QR code with Scan & Pay, or a bill. Images you pick from your gallery or share to Splitlee are read only to decode a QR or read a bill.',
+    'No photo is saved or uploaded.',
   ]],
   ['Payments and reminders', [
     'Scan & Pay hands the payment to your own UPI app. Splitlee never sees or stores your UPI PIN or bank login.',
@@ -61,7 +74,7 @@ const SECTIONS = [
     'Uninstalling Splitlee deletes the data on your phone. Backups in your Google Drive stay until you delete them from Settings > Backup or from your Google account.',
   ]],
   ['Your choices', [
-    'You can turn off any permission — SMS, notifications, contacts, location, phone or camera — at any time in your phone’s settings. Features that rely on a permission won’t work while it is off.',
+    'You can turn off any permission — SMS, notifications, usage access, contacts, location, phone or camera — at any time in your phone’s settings. Features that rely on a permission won’t work while it is off.',
   ]],
   ['Children', [
     'Splitlee is not directed at children under 13 and does not knowingly collect their data.',

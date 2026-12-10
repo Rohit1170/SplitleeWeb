@@ -56,31 +56,44 @@ const Nav = ({ active }) => (
 
 const Fab = () => <div className="fab">+</div>;
 
+/* v2.x look: "This month", lime summary card, Today's expense ring. */
+const LIME = '#a8f5a0';
+const AMBER = '#e5c96b';
 const HomeBody = () => (
   <div className="pbody">
-    <div className="hcard">
-      <div className="lbl">THIS MONTH</div>
-      <span className="month">Oct ▾</span>
-      <div className="amt">₹48,230<sup>+₹237</sup></div>
-      <span className="chipz">₹2,190/day <em>▼ 12%</em></span>
-      <span style={{ fontSize: 7, opacity: 0.6, marginLeft: 4 }}>excl. trips</span>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '0 2px 8px' }}>
+      <b style={{ fontSize: 19, letterSpacing: '-.02em' }}>This month</b>
+      <span className="pill">Dec ▾</span>
+    </div>
+    <div style={{ background: LIME, color: '#0d0d0d', borderRadius: 16, padding: '10px 12px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 8.5, opacity: 0.7 }}><span>Expenses</span><span>Daily avg</span></div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <b style={{ fontSize: 20, letterSpacing: '-.02em' }}>₹48,230</b><b style={{ fontSize: 11 }}>₹4,820</b>
+      </div>
+      <div style={{ height: 4, borderRadius: 2, background: 'rgba(0,0,0,.14)', marginTop: 8 }}>
+        <div style={{ width: '32%', height: '100%', borderRadius: 2, background: '#0d0d0d' }} />
+      </div>
     </div>
     <div className="row2">
-      <div className="owe"><span className="o" style={{ background: '#1d3a30', color: '#2fce96' }}>↓</span><div><small>Owed to you</small><b>₹6,400</b></div></div>
-      <div className="owe"><span className="o" style={{ background: '#3a3220', color: '#f0b445' }}>↑</span><div><small>You owe</small><b style={{ color: '#f0b445' }}>₹0</b></div></div>
+      <div className="owe"><div><small>Owed to you</small><b>₹6,400</b></div></div>
+      <div className="owe"><div><small>You owe</small><b>₹0</b></div></div>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8, padding: '9px 10px', borderRadius: 16, border: `1px solid ${AMBER}`, background: '#16170f' }}>
+      <span style={{ width: 26, height: 26, borderRadius: 8, background: AMBER, color: '#0d0d0d', display: 'grid', placeItems: 'center', fontSize: 12 }}>✓</span>
+      <div style={{ flex: 1 }}>
+        <small style={{ color: AMBER, display: 'block', fontSize: 8.5 }}>Today&apos;s expense</small>
+        <b style={{ fontSize: 13 }}>₹1,240</b>
+        <small style={{ color: AMBER, display: 'block', fontSize: 7.5 }}>₹960 left today</small>
+      </div>
+      <span style={{ width: 40, height: 40, borderRadius: '50%', background: `conic-gradient(${AMBER} 0 56%, #2c2d24 56% 100%)`, display: 'grid', placeItems: 'center' }}>
+        <span style={{ width: 31, height: 31, borderRadius: '50%', background: '#16170f', display: 'grid', placeItems: 'center', fontSize: 8, fontWeight: 700 }}>56%</span>
+      </span>
     </div>
     <div className="sect">Accounts</div>
     <div className="accs">
       <div className="acc a1"><small>ICICI Bank · ****4821</small><b>₹21,400</b><i /></div>
       <div className="acc a2"><small>****3307 · HDFC Bank</small><b>₹14,830</b><i /></div>
       <div className="acc a3"><small>SBI · A/c</small><b>₹12,000</b><i /></div>
-    </div>
-    <div className="pcard" style={{ marginTop: 8 }}>
-      <div style={{ fontSize: 9.5, fontWeight: 700, marginBottom: 8 }}>Today by category</div>
-      <div className="donutrow">
-        <div className="donut"><div><span><b>₹237</b>Total spent<br />Today</span></div></div>
-        <div className="cat"><span className="cdot">{Ic.fork}</span><span>Food</span><span>100%</span></div>
-      </div>
     </div>
   </div>
 );
@@ -383,7 +396,74 @@ const Lock = () => (
   </>
 );
 
-const SCREENS = { lock: Lock, home: Home, friends: Friends, history: History, insights: Insights, map: MapScreen, trips: Trips, addbill: AddBill, scan: Scan };
+/* Bill soft copy: what a scanned bill becomes (Expense details). */
+const BILL_ITEMS = [['Masala Dosa', 2, '538.00'], ['Veg Biryani', 3, '747.00'], ['Paneer Butter Masala', 1, '295.00'], ['Hakka Noodles', 2, '878.00'], ['Butter Naan', 1, '399.00'], ['Fresh Lime Soda', 2, '790.00']];
+const Bill = () => (
+  <>
+    <StatusBar />
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 14px 4px' }}>
+      <span style={{ fontSize: 12 }}>✕</span><b style={{ fontSize: 11.5 }}>Expense details</b>
+    </div>
+    <div className="pbody">
+      <div style={{ borderRadius: 14, background: '#161d1a', border: '1px solid rgba(255,255,255,.07)', padding: '9px 11px' }}>
+        <b style={{ fontSize: 12 }}>Blueleaf Bistro</b>
+        <div style={{ fontSize: 18, fontWeight: 800, letterSpacing: '-.02em', marginTop: 2 }}>₹4,303.46</div>
+        <small style={{ opacity: 0.6, fontSize: 7.5 }}>Today · 3:46 PM · Receipt</small>
+      </div>
+      <div style={{ marginTop: 8, borderRadius: 12, background: '#fbfaf6', color: '#1a1a1a', padding: '10px 11px', fontFamily: 'var(--font-mono), monospace', fontSize: 7.4, lineHeight: 1.75 }}>
+        <div style={{ textAlign: 'center', fontWeight: 700, fontSize: 9 }}>BLUELEAF BISTRO</div>
+        <div style={{ borderTop: '1px solid #ccc', margin: '5px 0' }} />
+        {BILL_ITEMS.map(([n, q, a]) => (
+          <div key={n} style={{ display: 'flex', justifyContent: 'space-between' }}><span>{n} <span style={{ opacity: 0.55 }}>×{q}</span></span><span>{a}</span></div>
+        ))}
+        <div style={{ borderTop: '1px solid #ccc', margin: '5px 0' }} />
+        {[['SUBTOTAL', '3647.00'], ['CGST (9%)', '328.23'], ['SGST (9%)', '328.23']].map(([n, a]) => (
+          <div key={n} style={{ display: 'flex', justifyContent: 'space-between', color: '#777' }}><span>{n}</span><span>{a}</span></div>
+        ))}
+        <div style={{ borderTop: '1.5px solid #1a1a1a', margin: '5px 0' }} />
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: 8.4 }}><span>TOTAL</span><span>₹4,303.46</span></div>
+        <div style={{ textAlign: 'center', color: '#999', fontSize: 6.5, marginTop: 4 }}>Read by Splitlee · tap a line to fix</div>
+      </div>
+      <div style={{ marginTop: 8, display: 'inline-flex', alignItems: 'center', gap: 5, borderRadius: 999, background: LIME, color: '#0d0d0d', padding: '4px 10px', fontSize: 8.5, fontWeight: 700 }}>✓ Items and taxes add up</div>
+    </div>
+    <div className="home-ind" />
+  </>
+);
+
+/* "Where did your money go?" share card (amounts hidden). */
+const Share = () => (
+  <>
+    <StatusBar />
+    <div style={{ padding: '10px 16px', height: 'calc(100% - 34px)', display: 'flex', flexDirection: 'column', background: '#0b0c0b' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <b style={{ fontSize: 15, letterSpacing: '-.02em' }}>splitlee<span style={{ color: LIME }}>.</span></b>
+        <span style={{ border: `1px solid ${LIME}`, color: LIME, borderRadius: 999, padding: '1px 7px', fontSize: 6.5, fontWeight: 700, letterSpacing: '.1em' }}>SEP – DEC 2026</span>
+      </div>
+      <div style={{ borderTop: '1px solid rgba(255,255,255,.12)', margin: '10px 0' }} />
+      <b style={{ fontSize: 21, lineHeight: 1.05, letterSpacing: '-.01em' }}>WHERE DID<br />YOUR MONEY<br />GO?</b>
+      <b style={{ color: LIME, fontSize: 17, marginTop: 6, letterSpacing: '.06em' }}>₹●,●●,●●●</b>
+      <div style={{ display: 'flex', gap: 10, marginTop: 12, flex: 1 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 64 }}>
+          {[['502', 'EXPENSES'], ['23', 'CITIES'], ['7', 'STATES']].map(([v, l]) => (
+            <div key={l}><b style={{ color: LIME, fontSize: 20, lineHeight: 1 }}>{v}</b><small style={{ display: 'block', fontSize: 6.5, letterSpacing: '.18em', fontWeight: 700 }}>{l}</small></div>
+          ))}
+        </div>
+        <div style={{ position: 'relative', flex: 1, borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(255,255,255,.06)', background: 'linear-gradient(160deg, #1b2320, #0e1513)' }}>
+          {/* faint roads + spend glows */}
+          <div style={{ position: 'absolute', inset: 0, opacity: 0.35, background: 'repeating-linear-gradient(35deg, transparent 0 18px, rgba(255,255,255,.05) 18px 19px), repeating-linear-gradient(-55deg, transparent 0 26px, rgba(255,255,255,.04) 26px 27px)' }} />
+          {[[30, 62, 34], [38, 70, 24], [44, 56, 18], [70, 28, 26], [78, 36, 18], [62, 22, 14], [52, 44, 10]].map(([x, y, r], i) => (
+            <span key={i} style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, width: r, height: r, marginLeft: -r / 2, marginTop: -r / 2, borderRadius: '50%', background: 'radial-gradient(circle, rgba(168,245,160,.85) 0 22%, rgba(168,245,160,.25) 23% 60%, transparent 62%)' }} />
+          ))}
+          <span style={{ position: 'absolute', left: '46%', top: '48%', fontSize: 8, fontWeight: 700, color: 'rgba(255,255,255,.55)' }}>India</span>
+        </div>
+      </div>
+      <small style={{ opacity: 0.6, fontSize: 7, marginTop: 10 }}>Tracked automatically with Splitlee</small>
+    </div>
+    <div className="home-ind" />
+  </>
+);
+
+const SCREENS = { bill: Bill, share: Share, lock: Lock, home: Home, friends: Friends, history: History, insights: Insights, map: MapScreen, trips: Trips, addbill: AddBill, scan: Scan };
 
 export default function Phone({ screen = 'home', className = '', style }) {
   const Screen = SCREENS[screen];

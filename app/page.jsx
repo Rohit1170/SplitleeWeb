@@ -75,7 +75,7 @@ const FEATURES = [
   ['Foreign spends', 'Card spends abroad show the original currency, with the ₹ cost worked out.', 'lime', <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>],
   ['WhatsApp reminders', 'Reminders go out on WhatsApp or SMS with your UPI QR for the exact amount.', 'dark', <path d="M4 5h16v10H8l-4 4z" />],
   ['Hide amounts', 'One switch hides the numbers when someone is looking.', 'white', <><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><path d="M3 3l18 18" /></>],
-  ['Works offline', 'No account and no server. Everything except map tiles and backup works without internet.', 'dark', <path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.8M19 13a10 10 0 0 0-2-1.5M12 20h.01" />],
+  ['Works offline', 'No account and no server. Everything except map tiles, backup and the odd place name works without internet.', 'dark', <path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.8M19 13a10 10 0 0 0-2-1.5M12 20h.01" />],
 ];
 const TILE = {
   mint: 'bg-mint text-ink',
@@ -104,6 +104,8 @@ const FAQ = [
   ['Is Splitlee free?', 'Yes. Free to download and use.'],
   ['Is it safe to give SMS access?', "Splitlee reads bank transaction alerts on your phone only. There's no account and no server. Your data is only ever uploaded if you turn on backup, and then only to your own Google Drive. OTPs and personal messages are ignored."],
   ['Which banks and UPI apps work?', 'Most Indian banks and UPI apps that send debit SMS or notifications — HDFC, SBI, ICICI, Axis, Kotak, GPay, PhonePe, Paytm and more.'],
+  ['What about UPI payments under ₹500 with no SMS?', 'From January 2027, banks don’t have to send an SMS for UPI payments of ₹500 or less. Turn on Smart expense reminder in Settings: after you use GPay, PhonePe or another UPI app, Splitlee asks what you paid. It only knows which app was open, not what you did in it.'],
+  ['Can it read paper bills?', 'Yes. Scan a bill with the camera (long bills in up to 4 photos), or share a photo, screenshot or PDF. It’s read on your phone, the bill’s maths is checked, and a clean text copy is saved with the expense — no photo is kept.'],
   ['Is there an iPhone version?', 'Not yet. Splitlee is Android-first because bank-SMS capture works best there.'],
   ['Do my friends need the app to pay me back?', 'No. They get a WhatsApp reminder with your UPI QR and pay from any UPI app.'],
   ['Does it work offline?', 'Yes. Tracking, splitting and reminders work without internet. Only the map needs a connection to load. Backup, if you turn it on, needs internet.'],
@@ -148,7 +150,7 @@ export default function Page() {
           </div>
 
           <h1 className="mx-auto mt-6 max-w-[520px] text-center text-sm font-normal text-[#c5d0cb] sm:text-[15px]">
-            Your bank texts. Splitlee does the math. Split, settle and track — all on your phone.
+            Your bank texts, or Splitlee simply asks. Either way it does the math. Split, settle and track — all on your phone.
           </h1>
           <div className="mt-6 flex flex-wrap justify-center gap-2.5">
             <DownloadButton />
@@ -192,11 +194,66 @@ export default function Page() {
           </Split>
         </section>
 
+        {/* ============ 02 NO SMS? IT ASKS ============ */}
+        <span aria-hidden="true" className="snap-mark" />
+        <section id="no-sms" className="scroll-mt-20 lg:scroll-mt-[108px] panel bg-[linear-gradient(180deg,#10201a,#0d1713)]">
+          <Split rev>
+            <div className="rv order-2 flex flex-col items-center gap-4 lg:order-none">
+              {/* notification */}
+              <div className="w-full max-w-[380px] rounded-[22px] border border-white/[.08] bg-[#1c1e1c] p-4 shadow-[0_24px_48px_-16px_rgba(0,0,0,.7)]">
+                <div className="flex items-center gap-2 text-[11px] text-muted"><span className="grid h-5 w-5 place-items-center rounded-md bg-mint text-[10px] font-bold text-ink">₹</span>Splitlee · now</div>
+                <b className="mt-2 block text-[15px]">Paid something on GPay?</b>
+                <span className="text-[12px] text-muted">7:06 PM · near Chai Point</span>
+                <div className="mt-3 flex gap-6 text-[13px] font-semibold text-mint"><span>Add amount</span><span>No</span></div>
+              </div>
+              {/* quick card */}
+              <div className="w-full max-w-[380px] rounded-[26px] border border-white/[.10] bg-[linear-gradient(180deg,#2a342c,#141915)] p-5 shadow-[0_30px_60px_-20px_rgba(0,0,0,.8)]">
+                <span className="text-[10px] font-bold tracking-[.12em] text-mint">AMOUNT</span>
+                <b className="mt-1 block font-mono text-[34px] leading-none">₹ 80</b>
+                <div className="mt-2 h-[2px] w-full bg-mint" />
+                <span className="mt-4 block text-[10px] font-bold tracking-[.12em] text-muted">PAID TO</span>
+                <div className="mt-1.5 rounded-xl border border-white/[.08] bg-white/[.05] px-3 py-2.5 text-[13px]">Shree Hotel</div>
+                <div className="mt-4 rounded-full bg-mint py-2.5 text-center text-[13px] font-bold text-ink shadow-[0_10px_30px_-8px_rgba(47,206,150,.6)]">Save payment</div>
+              </div>
+            </div>
+            <div className="rv">
+              <div className="eyebrow">02 — No SMS? It asks</div>
+              <h2 className="h2">Small UPI payments,<br />still caught.</h2>
+              <p className="lead">From January 2027, banks don&apos;t have to send an SMS for UPI payments of ₹500 or less. Turn on Smart expense reminder and, when you leave GPay or PhonePe, Splitlee asks what you paid.</p>
+              <Checks dark items={[
+                ['Answer in the notification', 'Type the amount right there, or tap for a quick card over any app.'],
+                ['Who you paid, remembered', 'Names you used at the same spot are suggested next time.'],
+                ['Never twice', 'If the bank SMS still comes, it’s merged in. Scan & Pay payments aren’t asked about.'],
+                ['Stays on your phone', 'Off until you turn it on. Visits aren’t part of any backup.'],
+              ]} />
+            </div>
+          </Split>
+        </section>
+
+        {/* ============ 03 SCAN ANY BILL ============ */}
+        <span aria-hidden="true" className="snap-mark" />
+        <section id="bills" className="scroll-mt-20 lg:scroll-mt-[108px] panel bg-glass text-ink">
+          <Split light>
+            <div className="rv">
+              <div className="eyebrow">03 — Scan any bill</div>
+              <h2 className="h2">Point at the bill.<br />It does the maths.</h2>
+              <p className="lead">The scanner finds the bill by itself, like it finds a UPI QR, and reads it on your phone. Long bill? Take up to four photos. Or share a screenshot or a PDF invoice.</p>
+              <Checks items={[
+                ['Items, taxes, total', 'Saved as a clean copy with the expense. Tap any line to fix it.'],
+                ['Checks the bill’s own maths', 'Items + taxes must equal the total, so a misread figure gets caught.'],
+                ['Never added twice', 'Matches the bank SMS or the UPI payment it belongs to.'],
+                ['No photo kept', 'Only the text you confirm is saved.'],
+              ]} />
+            </div>
+            <PhoneCol screen="bill" />
+          </Split>
+        </section>
+
         {/* ============ 02 WIDGET ============ */}
         <span aria-hidden="true" className="snap-mark" />
         <section className="panel on-light bg-glass text-ink">
           <div className="rv text-center">
-            <div className="eyebrow justify-center">02 — The widget</div>
+            <div className="eyebrow justify-center">04 — The widget</div>
             <h2 className="h2">Your month,<br />on your home screen.</h2>
             <p className="lead mx-auto">No need to open the app. The Splitlee widget shows what you spent, what you&apos;re owed, and how your month is going.</p>
           </div>
@@ -231,7 +288,7 @@ export default function Page() {
           <Split rev>
             <PhoneCol screen="lock" className="order-2 lg:order-none" />
             <div className="rv">
-              <div className="eyebrow">03 — At a glance</div>
+              <div className="eyebrow">05 — At a glance</div>
               <h2 className="h2">Check your spend<br />the way you check<br />the time.</h2>
               <p className="lead">Unlock, look, done. The widget sits next to your apps, so your month is always one glance away.</p>
               <div className="mt-8 flex gap-12"><MonoStat v="1 tap" l="To split any expense" /><MonoStat v="0 s" l="Spent typing amounts" /></div>
@@ -242,7 +299,7 @@ export default function Page() {
         {/* ============ 04 SMS → SPLIT ============ */}
         <span aria-hidden="true" className="snap-mark" />
         <section id="how" className="scroll-mt-20 lg:scroll-mt-[108px] panel on-light bg-glass text-ink">
-          <div className="rv"><div className="eyebrow">04 — From SMS to split</div><h2 className="h2">From bank SMS to split in one<br className="hidden lg:block" /> tap.</h2></div>
+          <div className="rv"><div className="eyebrow">06 — From SMS to split</div><h2 className="h2">From bank SMS to split in one<br className="hidden lg:block" /> tap.</h2></div>
           <div className="rv mt-10 grid items-center gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
             <div>
               <div className="notif !max-w-none">
@@ -284,7 +341,7 @@ export default function Page() {
         <span aria-hidden="true" className="snap-mark" />
         <section className="panel on-light bg-lime text-ink">
           <div className="grid items-end gap-4 lg:grid-cols-[1fr_1fr]">
-            <div className="rv"><div className="eyebrow">05 — The app</div><h2 className="h2">Home, history, friends.</h2></div>
+            <div className="rv"><div className="eyebrow">07 — The app</div><h2 className="h2">Home, history, friends.</h2></div>
             <p className="rv text-[13px] opacity-70">Everything you open the app for — this month, every expense, who owes what — exactly where your thumb expects it.</p>
           </div>
           <div className="mt-10 grid justify-items-center gap-10 md:grid-cols-3 md:gap-4">
@@ -302,7 +359,7 @@ export default function Page() {
         <section id="friends" className="panel gpanel">
           <Split>
             <div className="rv">
-              <div className="eyebrow">06 — Splitting</div>
+              <div className="eyebrow">08 — Splitting</div>
               <h2 className="h2">Get paid back<br />without chasing.</h2>
               <p className="lead">Equal or custom splits, groups, friend balances and partial settle-ups. Reminders go out on WhatsApp or SMS with your UPI QR for the exact amount owed.</p>
               <div className="mt-6 grid max-w-[460px] gap-3 sm:grid-cols-2">
@@ -325,15 +382,19 @@ export default function Page() {
         <span aria-hidden="true" className="snap-mark" />
         <section className="panel bg-glass text-ink">
           <Split rev light>
-            <PhoneCol screen="map" className="order-2 lg:order-none" />
+            <div className="rv order-2 flex justify-center gap-3 lg:order-none">
+              <Phone screen="map" style={fanXs} />
+              <Phone screen="share" style={fanXs} className="hidden sm:block" />
+            </div>
             <div className="rv">
-              <div className="eyebrow">07 — Map</div>
+              <div className="eyebrow">09 — Map</div>
               <h2 className="h2">See where your<br />money went.</h2>
               <p className="lead">Every expense is saved with its location and pinned on the map by category. Zoom into your neighbourhood and see which street is eating your month.</p>
               <Checks items={[
                 ['Pinned by category', 'Food, travel, bills — each with its own pin.'],
                 ['Heatmap', 'See at a glance where most of your money goes.'],
                 ['Trip route line', 'Trips draw the route between your expenses.'],
+                ['Share your map', 'A “Where did your money go?” card with your cities and states, ready to post. Amounts can stay hidden.'],
               ]} />
             </div>
           </Split>
@@ -344,7 +405,7 @@ export default function Page() {
         <section className="panel bg-lime text-ink">
           <Split light>
             <div className="rv">
-              <div className="eyebrow">08 — Insights</div>
+              <div className="eyebrow">10 — Insights</div>
               <h2 className="h2">Know your pace<br />before the month<br />ends.</h2>
               <p className="lead">Monthly trends, your daily average and a month-end projection — so there are no surprises on the 30th.</p>
               <div className="mt-8 flex gap-12"><MonoStat v="~₹65,900" l="On pace by month end" /><MonoStat v="₹2,190" l="Daily average" /></div>
@@ -360,7 +421,7 @@ export default function Page() {
           <Split rev>
             <PhoneCol screen="trips" className="order-2 lg:order-none" />
             <div className="rv">
-              <div className="eyebrow">09 — Trips</div>
+              <div className="eyebrow">11 — Trips</div>
               <h2 className="h2">Goa doesn&apos;t<br />wreck your<br />monthly average.</h2>
               <p className="lead">Turn on trip mode and its expenses get their own totals, balances and map. Trips close themselves after 14 idle days.</p>
               <div className="mt-6 grid max-w-[340px] grid-cols-2 gap-3">
@@ -381,7 +442,7 @@ export default function Page() {
         {/* ============ 10 SMALL THINGS ============ */}
         <span aria-hidden="true" className="snap-mark" />
         <section className="panel bg-glass text-ink">
-          <div className="rv"><div className="eyebrow">10 — Details</div><h2 className="h2">Small things that add up.</h2></div>
+          <div className="rv"><div className="eyebrow">12 — Details</div><h2 className="h2">Small things that add up.</h2></div>
           <div className="rv mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {FEATURES.map(([t, d, tone, icon, wide]) => (
               <div key={t} className={`flex min-h-[140px] flex-col rounded-2xl p-4 ${TILE[tone]} ${wide ? 'col-span-2' : ''}`}>
@@ -399,7 +460,7 @@ export default function Page() {
           <div className="pointer-events-none absolute -right-20 -top-20 !w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(47,206,150,.16),transparent_65%)]" aria-hidden="true" />
           <div className="relative grid items-end gap-4 lg:grid-cols-[1.1fr_1fr]">
             <div className="rv">
-              <div className="eyebrow">11 — Privacy</div>
+              <div className="eyebrow">13 — Privacy</div>
               <h2 className="h2">Your money data stays yours.</h2>
             </div>
             <p className="rv text-[13px] text-muted">Splitlee has no account and no server. Your data lives on your phone, and only goes to your own Google Drive if you turn on backup.</p>
@@ -425,7 +486,7 @@ export default function Page() {
         <span aria-hidden="true" className="snap-mark" />
         <section id="compare" className="panel bg-glass text-ink">
           <div className="rv">
-            <div className="eyebrow">12 — Splitlee vs Splitwise</div>
+            <div className="eyebrow">14 — Splitlee vs Splitwise</div>
             <h2 className="h2">Built because splitting apps<br className="hidden lg:block" /> made you do the typing.</h2>
           </div>
           <div className="rv mt-8 overflow-hidden rounded-2xl border border-ink/10 bg-white">
@@ -450,7 +511,7 @@ export default function Page() {
         <section id="faq" className="scroll-mt-20 lg:scroll-mt-[108px] panel gpanel">
           <div className="grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
             <div className="rv">
-              <div className="eyebrow">13 — FAQ</div>
+              <div className="eyebrow">15 — FAQ</div>
               <h2 className="h2">Questions,<br />answered.</h2>
               <p className="lead">Something else? Write to <a className="text-mint underline-offset-4 hover:underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
             </div>
@@ -473,7 +534,7 @@ export default function Page() {
         <span aria-hidden="true" className="snap-mark" />
         <section id="install" className="panel bg-glass text-ink">
           <div className="rv">
-            <div className="eyebrow">14 — How to install</div>
+            <div className="eyebrow">16 — How to install</div>
             <h2 className="h2">Installed in a minute.</h2>
           </div>
           <ol className="mt-8 grid gap-3 md:grid-cols-3">
