@@ -4,3 +4,4 @@ out
 Claude outputs/
 *.tsbuildinfo
 next-env.d.ts
+_claude_backups/

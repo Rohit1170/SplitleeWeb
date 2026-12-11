@@ -5,6 +5,7 @@ import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/jetbrains-mono/800.css';
 import './globals.css';
 import { SITE_URL } from '@/lib/config';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const TITLE = 'Splitlee — Your bank texts. Splitlee does the math.';
 const DESCRIPTION =
@@ -40,7 +41,10 @@ export const viewport = { themeColor: '#0b100e' };
 export default function RootLayout({ children }) {
   return (
     <html lang="en-IN">
-      <body className="bg-bg font-sans leading-normal text-[#eef2ef]">{children}</body>
+      <body className="bg-bg font-sans leading-normal text-[#eef2ef]">
+        {children}
+        <SpeedInsights />
+      </body>
     </html>
   );
 }
