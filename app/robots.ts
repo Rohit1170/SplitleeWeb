@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 export const dynamic = 'force-static';
 
-const SITE_URL = 'https://splitlee-weld.vercel.app';
+const SITE_URL = 'https://splitlee.app';
 
 export default function robots(): MetadataRoute.Robots {
   return {
