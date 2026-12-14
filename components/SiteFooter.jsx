@@ -20,6 +20,9 @@ export default function SiteFooter() {
           {links.map(([l, h]) => <a key={l} href={h} className="hover:text-lime">{l}</a>)}
         </nav>
       </div>
+      <div className="mt-6">
+        <a href="https://programmerneeds.com/tools/splitlee?utm_source=maker-site&utm_medium=badge&utm_campaign=splitlee" target="_blank" rel="nofollow noopener"><img src="https://programmerneeds.com/api/badge/splitlee?v=10" alt="Find Splitlee on ProgrammerNeeds" width="220" height="54" /></a>
+      </div>      
       <p className="mt-6 text-xs text-muted">© 2026 Splitlee</p>
       <div aria-hidden="true" className="select-none overflow-hidden pb-[.25em] pt-[.1em] text-center font-brand text-[clamp(56px,15vw,190px)] font-normal leading-[1.3] text-[#14231c]">splitlee</div>
     </div>
